@@ -276,7 +276,7 @@ def fill_pdf(template_path: str, output_path: str, data: dict) -> bool:
     Returns:
         bool: True if successful, False otherwise
     """
-    from pypdf.generic import NameObject, TextStringObject
+    from pypdf.generic import NameObject, TextStringObject, BooleanObject
     
     try:
         reader = PdfReader(template_path)
@@ -311,16 +311,11 @@ def fill_pdf(template_path: str, output_path: str, data: dict) -> bool:
         
         # Update text fields using pypdf's built-in method
         if text_data:
-            writer.update_page_form_field_values(
-                writer.pages[0],
-                text_data,
-                auto_regenerate=False
-            )
-            if len(writer.pages) > 1:
+            for page in writer.pages:
                 writer.update_page_form_field_values(
-                    writer.pages[1],
+                    page,
                     text_data,
-                    auto_regenerate=False
+                    auto_regenerate=True
                 )
         
         # Update checkbox fields directly in the AcroForm
@@ -328,6 +323,10 @@ def fill_pdf(template_path: str, output_path: str, data: dict) -> bool:
             acroform = writer._root_object["/AcroForm"].get_object()
             if "/Fields" in acroform:
                 _set_checkbox_values(acroform["/Fields"], checkbox_data)
+            # Ensure AcroForm is set to need appearance regeneration
+            acroform.update({
+                NameObject("/NeedAppearances"): BooleanObject(True)
+            })
         
         # Write output
         with open(output_path, "wb") as f:
@@ -679,14 +678,12 @@ def webhook():
     
     if success:
         print(f"Successfully created: {output_path}")
-        return jsonify({
-            "success": True,
-            "message": "PDF filled successfully",
-            "output_file": output_filename,
-            "output_path": output_path,
-            "fields_filled": len(pdf_data),
-            "timestamp": timestamp
-        })
+        return send_file(
+            output_path,
+            mimetype="application/pdf",
+            as_attachment=True,
+            download_name=output_filename
+        )
     else:
         return jsonify({
             "success": False,

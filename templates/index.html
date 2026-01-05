@@ -876,24 +876,30 @@
                     body: JSON.stringify(payload)
                 });
 
-                const result = await response.json();
-
-                if (result.success) {
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'filled_form.pdf';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    
                     resultPanel.className = 'result-panel success';
                     resultPanel.innerHTML = `
-                        <h3>✅ PDF Generated Successfully!</h3>
-                        <p><strong>File:</strong> ${result.output_file}</p>
-                        <p><strong>Fields Filled:</strong> ${result.fields_filled}</p>
-                        <a href="/download/${result.output_file}" class="download-btn" target="_blank">
-                            📥 Download PDF
+                        <h3>✅ PDF Generated & Downloaded!</h3>
+                        <p>Your filled PDF has been generated and your browser should have started the download automatically.</p>
+                        <a href="${url}" class="download-btn" download="filled_form.pdf">
+                            📥 Download Again
                         </a>
-                        <pre>${JSON.stringify(result, null, 2)}</pre>
                     `;
                 } else {
+                    const result = await response.json();
                     resultPanel.className = 'result-panel error';
                     resultPanel.innerHTML = `
                         <h3>❌ Error</h3>
-                        <p>${result.error}</p>
+                        <p>${result.error || 'Unknown error'}</p>
                         ${result.hint ? `<p><strong>Hint:</strong> ${result.hint}</p>` : ''}
                         <pre>${JSON.stringify(result, null, 2)}</pre>
                     `;

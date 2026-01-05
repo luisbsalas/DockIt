@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FW-001 Fee Waiver Form Filler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-input: #0d0d12;
+            --border: #2a2a3a;
+            --border-focus: #6366f1;
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+            --success-bg: rgba(34, 197, 94, 0.1);
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .form-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23a1a1aa' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            padding-right: 2.5rem;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--accent);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-item:hover {
+            border-color: var(--accent);
+        }
+
+        .radio-item.selected {
+            border-color: var(--accent);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .radio-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            margin-top: 2px;
+        }
+
+        .radio-content {
+            flex: 1;
+        }
+
+        .radio-content strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .radio-content span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .conditional-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .conditional-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .submit-section {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-panel {
+            display: none;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .result-panel.success {
+            display: block;
+            background: var(--success-bg);
+            border: 1px solid var(--success);
+        }
+
+        .result-panel.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error);
+        }
+
+        .result-panel h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-panel.success h3 {
+            color: var(--success);
+        }
+
+        .result-panel.error h3 {
+            color: var(--error);
+        }
+
+        .result-panel pre {
+            background: var(--bg-primary);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--success);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .download-btn:hover {
+            background: #16a34a;
+        }
+
+        .hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .money-input {
+            position: relative;
+        }
+
+        .money-input::before {
+            content: '$';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .money-input input {
+            padding-left: 1.75rem;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 FW-001 Fee Waiver</h1>
+            <p>California Court Fee Waiver Request Form</p>
+        </header>
+
+        <form id="feeWaiverForm">
+            <!-- Section 1: Claimant Information -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-number">1</span>
+                    <span class="section-title">Your Information</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="full_name">Full Legal Name *</label>
+                    <input type="text" id="full_name" name="full_name" required placeholder="Enter your full legal name">
+                </div>
+
+                <div class="form-group">
+                    <label for="street_address">Street Address *</label>
+                    <input type="text" id="street_address" name="street_address" required placeholder="123 Main Street, Apt 4B">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required placeholder="Los Angeles">
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State *</label>
+                        <select id="state" name="state" required>
+                            <option value="CA" selected>California</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="zip_code">Zip Code *</label>
+                        <input type="text" id="zip_code" name="zip_code" required placeholder="90001">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone_number">Phone Number *</label>
+                    <input type="tel" id="phone_number" name="phone_number" required placeholder="(323) 555-1234">
+                </div>
+            </div>
+
+            <!-- Section 2: Case Information -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-number">2</span>
+                    <span class="section-title">Case Information</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="case_number">Case Number (if known)</label>
+                        <input type="text" id="case_number" name="case_number" placeholder="24STCV00123">
+                    </div>
+                    <div class="form-group">
+                        <label for="case_name">Case Name</label>
+                        <input type="text" id="case_name" name="case_name" placeholder="Smith vs. Jones">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="court_name">Court Name</label>
+                    <input type="text" id="court_name" name="court_name" placeholder="Superior Court of California, County of Los Angeles">
+                </div>
+            </div>
+
+            <!-- Section 3: Employment -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-number">3</span>
+                    <span class="section-title">Employment Information</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="job_title">Job Title</label>
+                        <input type="text" id="job_title" name="job_title" placeholder="If currently employed">
+                    </div>
+                    <div class="form-group">
+                        <label for="employer_name">Employer Name</label>
+                        <input type="text" id="employer_name" name="employer_name" placeholder="Company name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="employer_address">Employer Address</label>
+                    <input type="text" id="employer_address" name="employer_address" placeholder="Full employer address">
+                </div>
+            </div>
+
+            <!-- Section 4: Qualification Method -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-number">4</span>
+                    <span class="section-title">Why are you asking the court to waive your fees?</span>
+                </div>
+
+                <div class="radio-group">
+                    <div class="radio-item" onclick="selectQualification('benefits')">
+                        <input type="radio" name="qualification_method" id="qual_benefits" value="public_benefits">
+                        <div class="radio-content">
+                            <strong>Option A: I receive public benefits</strong>
+                            <span>Medi-Cal, Food Stamps, SSI, CalWORKs, etc.</span>
+                        </div>
+                    </div>
+                    <div class="radio-item" onclick="selectQualification('low_income')">
+                        <input type="radio" name="qualification_method" id="qual_low_income" value="low_income">
+                        <div class="radio-content">
+                            <strong>Option B: My household income is below the poverty limit</strong>
+                            <span>Based on household size and federal poverty guidelines</span>
+                        </div>
+                    </div>
+                    <div class="radio-item" onclick="selectQualification('hardship')">
+                        <input type="radio" name="qualification_method" id="qual_hardship" value="hardship">
+                        <div class="radio-content">
+                            <strong>Option C: I cannot pay for basic needs and court fees</strong>
+                            <span>Financial hardship - requires detailed financial information</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group A: Public Benefits -->
+            <div id="section_benefits" class="form-section conditional-section">
+                <div class="section-header">
+                    <span class="section-number">A</span>
+                    <span class="section-title">Which public benefits do you receive?</span>
+                </div>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit_medical" name="benefits" value="Medi-Cal">
+                        <label for="benefit_medical">Medi-Cal</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit_food_stamps" name="benefits" value="Food Stamps (CalFresh)">
+                        <label for="benefit_food_stamps">Food Stamps (CalFresh)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit_ssi" name="benefits" value="SSI / SSP">
+                        <label for="benefit_ssi">SSI / SSP</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit_county" name="benefits" value="County Relief / General Assistance">
+                        <label for="benefit_county">County Relief / GA</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit_ihss" name="benefits" value="IHSS (In-Home Supportive Services)">
+                        <label for="benefit_ihss">IHSS</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit_calworks" name="benefits" value="CalWORKS / Tribal TANF">
+                        <label for="benefit_calworks">CalWORKs / TANF</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit_capi" name="benefits" value="CAPI">
+                        <label for="benefit_capi">CAPI</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group B: Low Income -->
+            <div id="section_low_income" class="form-section conditional-section">
+                <div class="section-header">
+                    <span class="section-number">B</span>
+                    <span class="section-title">Income Information</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="total_monthly_income">Total Monthly Household Income</label>
+                        <div class="money-input">
+                            <input type="number" id="total_monthly_income" name="total_monthly_income" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Does your income change a lot?</label>
+                        <select id="income_fluctuates" name="income_fluctuates">
+                            <option value="">Select...</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="hint" style="margin-bottom: 1rem;">List your income sources:</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="income_source_1">Source</label>
+                        <input type="text" id="income_source_1" name="income_source_1" placeholder="Wages, Support, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="income_amount_1">Amount</label>
+                        <div class="money-input">
+                            <input type="number" id="income_amount_1" name="income_amount_1" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="income_source_2" name="income_source_2" placeholder="Second source (if any)">
+                    </div>
+                    <div class="form-group">
+                        <div class="money-input">
+                            <input type="number" id="income_amount_2" name="income_amount_2" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group C: Financial Hardship -->
+            <div id="section_hardship" class="form-section conditional-section">
+                <div class="section-header">
+                    <span class="section-number">C</span>
+                    <span class="section-title">Financial Details</span>
+                </div>
+
+                <p class="hint" style="margin-bottom: 1.5rem;">Please provide detailed financial information.</p>
+
+                <h4 style="margin-bottom: 1rem; color: var(--text-secondary);">Assets</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cash_amount">Cash on Hand</label>
+                        <div class="money-input">
+                            <input type="number" id="cash_amount" name="cash_amount" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bank_name_1">Bank Name</label>
+                        <input type="text" id="bank_name_1" name="bank_name_1" placeholder="Chase, Wells Fargo, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="bank_amount_1">Balance</label>
+                        <div class="money-input">
+                            <input type="number" id="bank_amount_1" name="bank_amount_1" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehicle_1">Vehicle (Year/Make/Model)</label>
+                        <input type="text" id="vehicle_1" name="vehicle_1" placeholder="2015 Honda Civic">
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle_value_1">Fair Market Value</label>
+                        <div class="money-input">
+                            <input type="number" id="vehicle_value_1" name="vehicle_value_1" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle_owed_1">Amount Owed</label>
+                        <div class="money-input">
+                            <input type="number" id="vehicle_owed_1" name="vehicle_owed_1" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; color: var(--text-secondary);">Monthly Expenses</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expense_rent">Rent / Mortgage</label>
+                        <div class="money-input">
+                            <input type="number" id="expense_rent" name="expense_rent" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense_food">Food / Supplies</label>
+                        <div class="money-input">
+                            <input type="number" id="expense_food" name="expense_food" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense_utilities">Utilities / Phone</label>
+                        <div class="money-input">
+                            <input type="number" id="expense_utilities" name="expense_utilities" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expense_transportation">Transportation</label>
+                        <div class="money-input">
+                            <input type="number" id="expense_transportation" name="expense_transportation" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense_medical">Medical / Dental</label>
+                        <div class="money-input">
+                            <input type="number" id="expense_medical" name="expense_medical" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense_childcare">Childcare</label>
+                        <div class="money-input">
+                            <input type="number" id="expense_childcare" name="expense_childcare" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signature Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-number">✓</span>
+                    <span class="section-title">Declaration & Signature</span>
+                </div>
+
+                <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">
+                    I declare under penalty of perjury under the laws of the State of California that the information I have provided on this form is true and correct.
+                </p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signature_name">Type Your Full Name (as signature) *</label>
+                        <input type="text" id="signature_name" name="signature_name" required placeholder="Your full legal name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signature_date">Date *</label>
+                        <input type="date" id="signature_date" name="signature_date" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <span id="btnText">Generate PDF</span>
+                    <span id="btnLoading" class="loading" style="display: none;"></span>
+                </button>
+            </div>
+        </form>
+
+        <div id="resultPanel" class="result-panel"></div>
+
+        <footer>
+            <p>PDF Filler Backend for Typeform | <a href="/fields" target="_blank">View PDF Fields</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Set today's date as default
+        document.getElementById('signature_date').valueAsDate = new Date();
+
+        // Qualification method selection
+        function selectQualification(type) {
+            // Update radio button styling
+            document.querySelectorAll('.radio-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            // Hide all conditional sections
+            document.querySelectorAll('.conditional-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show relevant section(s)
+            if (type === 'benefits') {
+                document.getElementById('section_benefits').classList.add('active');
+            } else if (type === 'low_income') {
+                document.getElementById('section_low_income').classList.add('active');
+            } else if (type === 'hardship') {
+                document.getElementById('section_low_income').classList.add('active');
+                document.getElementById('section_hardship').classList.add('active');
+            }
+        }
+
+        // Form submission
+        document.getElementById('feeWaiverForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoading = document.getElementById('btnLoading');
+            const resultPanel = document.getElementById('resultPanel');
+
+            // Show loading
+            submitBtn.disabled = true;
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline-block';
+            resultPanel.className = 'result-panel';
+            resultPanel.style.display = 'none';
+
+            // Collect form data
+            const formData = new FormData(this);
+            const answers = [];
+
+            // Process each form field into Typeform format
+            for (const [key, value] of formData.entries()) {
+                if (!value) continue;
+
+                // Handle benefits checkboxes specially
+                if (key === 'benefits') {
+                    // Will be handled separately
+                    continue;
+                }
+
+                let answerObj = {
+                    field: { ref: key },
+                    type: 'text',
+                    text: value
+                };
+
+                // Handle special types
+                if (key === 'income_fluctuates') {
+                    answerObj.type = 'boolean';
+                    answerObj.boolean = value === 'true';
+                    delete answerObj.text;
+                } else if (key === 'qualification_method') {
+                    answerObj.type = 'choice';
+                    answerObj.choice = { label: value };
+                    delete answerObj.text;
+                } else if (key === 'signature_date') {
+                    answerObj.type = 'date';
+                    answerObj.date = value;
+                    delete answerObj.text;
+                }
+
+                answers.push(answerObj);
+            }
+
+            // Handle multiple benefits checkboxes
+            const benefitCheckboxes = document.querySelectorAll('input[name="benefits"]:checked');
+            if (benefitCheckboxes.length > 0) {
+                const labels = Array.from(benefitCheckboxes).map(cb => cb.value);
+                answers.push({
+                    field: { ref: 'benefits' },
+                    type: 'choices',
+                    choices: { labels: labels }
+                });
+            }
+
+            // Build Typeform-like payload
+            const payload = {
+                event_type: 'form_response',
+                form_response: {
+                    form_id: 'fw001_test_ui',
+                    token: 'ui_test_' + Date.now(),
+                    submitted_at: new Date().toISOString(),
+                    answers: answers
+                }
+            };
+
+            try {
+                const response = await fetch('/webhook', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    resultPanel.className = 'result-panel success';
+                    resultPanel.innerHTML = `
+                        <h3>✅ PDF Generated Successfully!</h3>
+                        <p><strong>File:</strong> ${result.output_file}</p>
+                        <p><strong>Fields Filled:</strong> ${result.fields_filled}</p>
+                        <a href="/download/${result.output_file}" class="download-btn" target="_blank">
+                            📥 Download PDF
+                        </a>
+                        <pre>${JSON.stringify(result, null, 2)}</pre>
+                    `;
+                } else {
+                    resultPanel.className = 'result-panel error';
+                    resultPanel.innerHTML = `
+                        <h3>❌ Error</h3>
+                        <p>${result.error}</p>
+                        ${result.hint ? `<p><strong>Hint:</strong> ${result.hint}</p>` : ''}
+                        <pre>${JSON.stringify(result, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultPanel.className = 'result-panel error';
+                resultPanel.innerHTML = `
+                    <h3>❌ Network Error</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+
+            // Reset button
+            submitBtn.disabled = false;
+            btnText.style.display = 'inline';
+            btnLoading.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
+

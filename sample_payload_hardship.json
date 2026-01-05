@@ -1,0 +1,214 @@
+{
+  "event_id": "XyZ123AbCd",
+  "event_type": "form_response",
+  "form_response": {
+    "form_id": "fw001_fee_waiver",
+    "token": "hardship_test_01",
+    "landed_at": "2024-03-15T14:00:00Z",
+    "submitted_at": "2024-03-15T14:25:30Z",
+    "definition": {
+      "id": "fw001_fee_waiver",
+      "title": "California Fee Waiver (FW-001) Interview - Financial Hardship Path"
+    },
+    "answers": [
+      {
+        "field": {"ref": "full_name"},
+        "type": "text",
+        "text": "John David Smith"
+      },
+      {
+        "field": {"ref": "street_address"},
+        "type": "text",
+        "text": "5678 Maple Avenue"
+      },
+      {
+        "field": {"ref": "city"},
+        "type": "text",
+        "text": "San Francisco"
+      },
+      {
+        "field": {"ref": "state"},
+        "type": "choice",
+        "choice": {"label": "CA"}
+      },
+      {
+        "field": {"ref": "zip_code"},
+        "type": "text",
+        "text": "94102"
+      },
+      {
+        "field": {"ref": "phone_number"},
+        "type": "phone_number",
+        "phone_number": "+14155559876"
+      },
+      {
+        "field": {"ref": "case_number"},
+        "type": "text",
+        "text": "24SFCV05678"
+      },
+      {
+        "field": {"ref": "case_name"},
+        "type": "text",
+        "text": "Smith v. Bay Area Rentals Inc."
+      },
+      {
+        "field": {"ref": "job_title"},
+        "type": "text",
+        "text": "Part-time Retail Associate"
+      },
+      {
+        "field": {"ref": "employer_name"},
+        "type": "text",
+        "text": "Target Corporation"
+      },
+      {
+        "field": {"ref": "employer_address"},
+        "type": "text",
+        "text": "789 Market Street, San Francisco CA 94103"
+      },
+      {
+        "field": {"ref": "has_lawyer"},
+        "type": "boolean",
+        "boolean": false
+      },
+      {
+        "field": {"ref": "qualification_method"},
+        "type": "choice",
+        "choice": {
+          "label": "I do not have enough income to pay for basic needs and court fees"
+        }
+      },
+      {
+        "field": {"ref": "income_fluctuates"},
+        "type": "boolean",
+        "boolean": true
+      },
+      {
+        "field": {"ref": "income_source_1"},
+        "type": "text",
+        "text": "Part-time wages"
+      },
+      {
+        "field": {"ref": "income_amount_1"},
+        "type": "text",
+        "text": "1200"
+      },
+      {
+        "field": {"ref": "income_source_2"},
+        "type": "text",
+        "text": "Child support"
+      },
+      {
+        "field": {"ref": "income_amount_2"},
+        "type": "text",
+        "text": "400"
+      },
+      {
+        "field": {"ref": "total_monthly_income"},
+        "type": "text",
+        "text": "1600"
+      },
+      {
+        "field": {"ref": "household_name_1"},
+        "type": "text",
+        "text": "Emily Smith"
+      },
+      {
+        "field": {"ref": "household_age_1"},
+        "type": "text",
+        "text": "8"
+      },
+      {
+        "field": {"ref": "household_relationship_1"},
+        "type": "text",
+        "text": "Daughter"
+      },
+      {
+        "field": {"ref": "household_income_1"},
+        "type": "text",
+        "text": "0"
+      },
+      {
+        "field": {"ref": "cash_amount"},
+        "type": "text",
+        "text": "150"
+      },
+      {
+        "field": {"ref": "bank_name_1"},
+        "type": "text",
+        "text": "Chase Bank"
+      },
+      {
+        "field": {"ref": "bank_amount_1"},
+        "type": "text",
+        "text": "523"
+      },
+      {
+        "field": {"ref": "vehicle_1"},
+        "type": "text",
+        "text": "2012 Honda Civic"
+      },
+      {
+        "field": {"ref": "vehicle_value_1"},
+        "type": "text",
+        "text": "4500"
+      },
+      {
+        "field": {"ref": "vehicle_owed_1"},
+        "type": "text",
+        "text": "0"
+      },
+      {
+        "field": {"ref": "expense_rent"},
+        "type": "text",
+        "text": "1800"
+      },
+      {
+        "field": {"ref": "expense_food"},
+        "type": "text",
+        "text": "350"
+      },
+      {
+        "field": {"ref": "expense_utilities"},
+        "type": "text",
+        "text": "120"
+      },
+      {
+        "field": {"ref": "expense_clothing"},
+        "type": "text",
+        "text": "50"
+      },
+      {
+        "field": {"ref": "expense_medical"},
+        "type": "text",
+        "text": "75"
+      },
+      {
+        "field": {"ref": "expense_transportation"},
+        "type": "text",
+        "text": "200"
+      },
+      {
+        "field": {"ref": "expense_childcare"},
+        "type": "text",
+        "text": "400"
+      },
+      {
+        "field": {"ref": "total_monthly_expenses"},
+        "type": "text",
+        "text": "2995"
+      },
+      {
+        "field": {"ref": "signature_date"},
+        "type": "date",
+        "date": "2024-03-15"
+      },
+      {
+        "field": {"ref": "signature_name"},
+        "type": "text",
+        "text": "John David Smith"
+      }
+    ]
+  }
+}
+

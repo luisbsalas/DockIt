@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Output PDFs (generated files)
+filled_pdfs/*.pdf
+
+# Keep the directory structure
+!filled_pdfs/.gitkeep
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+
